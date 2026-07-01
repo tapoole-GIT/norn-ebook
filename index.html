@@ -1,0 +1,788 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Norn Creative — Run Real Ads Made Entirely by AI</title>
+<meta name="description" content="A $29 ebook that shows you how to use Claude Chat and Seedance 2.0 to create scroll-stopping video ads — no film crew, no design skills, no freelancers.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+:root{
+  --bg-primary:#080f1f;
+  --bg-secondary:#0d1d3a;
+  --bg-glass:rgba(13,29,58,0.7);
+  --accent:#00b8ff;
+  --accent-glow:#40d4ff;
+  --text-primary:#ffffff;
+  --text-secondary:rgba(255,255,255,0.6);
+  --text-muted:rgba(255,255,255,0.4);
+  --surface-card:rgba(255,255,255,0.06);
+  --border-subtle:rgba(255,255,255,0.08);
+  --cta:#39E575;
+  --cta-glow:rgba(57,229,117,0.3);
+  --cta-text:#0A1428;
+  --radius-sm:8px;
+  --radius-md:12px;
+  --radius-lg:16px;
+  --font-display:'Space Grotesk',sans-serif;
+  --font-body:'Inter','SF Pro Display',-apple-system,sans-serif;
+}
+
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  font-family:var(--font-body);
+  background:var(--bg-primary);
+  color:var(--text-primary);
+  line-height:1.6;
+  overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+
+/* ─── NAV ─── */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(8,15,31,0.85);
+  backdrop-filter:blur(16px);
+  -webkit-backdrop-filter:blur(16px);
+  border-bottom:1px solid var(--border-subtle);
+  padding:0 24px;
+  height:56px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.nav-logo{
+  font-family:var(--font-display);
+  font-weight:700;font-size:18px;
+  color:var(--text-primary);
+  text-decoration:none;
+  display:flex;align-items:center;gap:8px;
+}
+.nav-logo svg{flex-shrink:0}
+.nav-links{display:flex;align-items:center;gap:24px;list-style:none}
+.nav-links a{
+  color:var(--text-secondary);font-size:14px;font-weight:500;
+  text-decoration:none;transition:color .2s;
+}
+.nav-links a:hover{color:var(--text-primary)}
+.nav-cta{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--cta);color:var(--cta-text);
+  font-family:var(--font-display);font-weight:600;font-size:13px;
+  padding:8px 18px;border-radius:var(--radius-sm);
+  text-decoration:none;white-space:nowrap;
+  transition:transform .2s,box-shadow .2s;
+}
+.nav-cta:hover{
+  transform:translateY(-1px);
+  box-shadow:0 4px 20px var(--cta-glow);
+}
+
+/* ─── SHARED CTA BUTTON ─── */
+.btn-cta{
+  position:relative;overflow:hidden;
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--cta);color:var(--cta-text);
+  font-family:var(--font-display);font-weight:700;font-size:17px;
+  padding:16px 36px;
+  border:none;border-radius:var(--radius-md);
+  cursor:pointer;white-space:nowrap;
+  text-decoration:none;
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-cta:hover{
+  transform:translateY(-2px);
+  box-shadow:0 6px 28px var(--cta-glow),0 0 0 2px rgba(57,229,117,0.15);
+}
+.btn-cta:active{transform:translateY(0)}
+
+.sparkle{
+  position:absolute;top:8px;right:12px;
+  width:18px;height:18px;
+  animation:sparkle-pulse 2.5s ease-in-out infinite;
+  pointer-events:none;
+}
+@keyframes sparkle-pulse{
+  0%,100%{opacity:.3;transform:scale(.7) rotate(0deg)}
+  50%{opacity:1;transform:scale(1) rotate(15deg)}
+}
+
+.btn-sub{
+  display:block;margin-top:10px;
+  font-size:13px;color:var(--text-muted);
+  text-align:center;
+}
+
+/* ─── HERO ─── */
+.hero{
+  position:relative;
+  display:flex;align-items:center;justify-content:center;
+  padding:80px 24px 30px;
+  overflow:hidden;
+}
+
+.hero-bg{
+  position:absolute;inset:0;z-index:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 20% 30%, rgba(0,184,255,0.18) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 50% at 80% 20%, rgba(57,229,117,0.12) 0%, transparent 60%),
+    radial-gradient(ellipse 70% 70% at 60% 80%, rgba(0,144,204,0.14) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 10% 90%, rgba(64,212,255,0.08) 0%, transparent 50%),
+    linear-gradient(135deg, #081a3a 0%, #0d2a5a 40%, #080f1f 100%);
+}
+
+.orb{
+  position:absolute;border-radius:50%;
+  will-change:transform;
+  animation:float 20s ease-in-out infinite;
+}
+.orb-1{
+  width:400px;height:400px;top:-10%;left:-5%;
+  background:radial-gradient(circle,rgba(0,184,255,0.08) 0%,transparent 70%);
+  animation-delay:-3s;
+}
+.orb-2{
+  width:300px;height:300px;bottom:5%;right:-5%;
+  background:radial-gradient(circle,rgba(57,229,117,0.06) 0%,transparent 70%);
+  animation-delay:-10s;animation-duration:25s;
+}
+.orb-3{
+  width:250px;height:250px;top:40%;left:60%;
+  background:radial-gradient(circle,rgba(64,212,255,0.06) 0%,transparent 70%);
+  animation-delay:-7s;animation-duration:22s;
+}
+
+@keyframes float{
+  0%,100%{transform:translate(0,0)}
+  33%{transform:translate(30px,-20px)}
+  66%{transform:translate(-20px,15px)}
+}
+
+/* portfolio images behind hero copy */
+.hero-images{
+  position:absolute;z-index:0;
+  inset:0;
+  display:flex;align-items:center;justify-content:center;
+  pointer-events:none;
+  gap:40px;
+}
+.hero-img{
+  width:280px;
+  border-radius:var(--radius-lg);
+  opacity:0.22;
+  box-shadow:0 8px 40px rgba(0,0,0,0.4);
+}
+.hero-img-1{transform:rotate(-6deg) translateX(-60px)}
+.hero-img-2{transform:rotate(6deg) translateX(60px)}
+
+.hero-content{
+  position:relative;z-index:1;
+  max-width:720px;width:100%;
+  text-align:center;
+}
+
+.price-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--surface-card);
+  border:1px solid var(--border-subtle);
+  border-radius:999px;
+  padding:6px 16px;
+  font-size:13px;font-weight:500;
+  color:var(--accent-glow);
+  margin-bottom:24px;
+}
+.price-badge svg{flex-shrink:0}
+
+h1{
+  font-family:var(--font-display);
+  font-size:clamp(28px,5.5vw,52px);
+  font-weight:700;line-height:1.12;
+  letter-spacing:-0.02em;
+  margin-bottom:20px;
+}
+
+.highlight{
+  position:relative;display:inline;
+  white-space:nowrap;
+}
+.highlight svg{
+  position:absolute;left:-4%;bottom:-6px;
+  width:108%;height:14px;
+  pointer-events:none;
+}
+
+.subhead{
+  font-size:clamp(16px,2.2vw,20px);
+  color:var(--text-secondary);
+  max-width:580px;margin:0 auto 32px;
+  line-height:1.55;
+}
+
+/* ─── SECTIONS ─── */
+section{padding:80px 24px}
+.container{max-width:800px;margin:0 auto}
+
+.section-label{
+  font-family:var(--font-display);font-size:12px;font-weight:600;
+  letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--accent);margin-bottom:12px;
+}
+.section-title{
+  font-family:var(--font-display);
+  font-size:clamp(24px,4vw,36px);
+  font-weight:700;line-height:1.2;
+  margin-bottom:40px;
+}
+
+/* ─── TOOLS BAR ─── */
+.tools-bar{
+  background:#e8ecf2;
+  padding:18px 24px;
+  display:flex;align-items:center;justify-content:center;gap:16px;
+  font-family:var(--font-display);
+  font-size:clamp(18px,2.5vw,22px);
+  font-weight:700;
+  color:#0d1d3a;
+  letter-spacing:0.01em;
+}
+.tools-bar svg{flex-shrink:0}
+.tools-bar .plus{
+  font-weight:400;
+  opacity:0.4;
+  margin:0 4px;
+}
+
+/* ─── PROMISE ─── */
+.promise-grid{
+  display:grid;gap:20px;
+  grid-template-columns:1fr 1fr;
+  margin-bottom:0;
+}
+.promise-card{
+  background:var(--bg-glass);
+  border:1px solid var(--border-subtle);
+  border-radius:var(--radius-lg);
+  padding:24px;
+  display:flex;align-items:flex-start;gap:14px;
+  transition:transform .25s,box-shadow .25s;
+}
+.promise-card:hover{
+  transform:translateY(-3px);
+  box-shadow:0 8px 32px rgba(0,184,255,0.06);
+}
+.promise-icon{
+  flex-shrink:0;
+  width:40px;height:40px;
+  border-radius:10px;
+  background:rgba(0,184,255,0.1);
+  display:flex;align-items:center;justify-content:center;
+}
+.promise-card h3{
+  font-family:var(--font-display);font-size:16px;font-weight:600;
+  margin-bottom:6px;
+}
+.promise-card p{font-size:14px;color:var(--text-secondary);line-height:1.5}
+
+/* ─── HOW IT WORKS ─── */
+.steps{
+  display:grid;gap:24px;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+}
+.step-card{
+  background:var(--bg-glass);
+  border:1px solid var(--border-subtle);
+  border-radius:var(--radius-lg);
+  padding:28px 24px;
+  transition:transform .25s,box-shadow .25s;
+}
+.step-card:hover{
+  transform:translateY(-4px);
+  box-shadow:0 8px 32px rgba(0,184,255,0.08);
+}
+.step-num{
+  display:inline-flex;align-items:center;justify-content:center;
+  width:36px;height:36px;border-radius:50%;
+  background:rgba(0,184,255,0.12);
+  color:var(--accent-glow);
+  font-family:var(--font-display);font-weight:700;font-size:15px;
+  margin-bottom:16px;
+}
+.step-card h3{
+  font-family:var(--font-display);font-size:17px;font-weight:600;
+  margin-bottom:8px;
+}
+.step-card p{font-size:14px;color:var(--text-secondary);line-height:1.55}
+
+/* ─── BENEFITS ─── */
+#benefits{
+  background:linear-gradient(180deg,rgba(0,184,255,0.02) 0%,var(--bg-primary) 100%);
+}
+.benefits-list{
+  list-style:none;
+  display:flex;flex-direction:column;gap:20px;
+  max-width:620px;
+}
+.benefits-list li{
+  display:flex;align-items:flex-start;gap:16px;
+  font-size:16px;line-height:1.55;
+}
+.benefits-list li svg{flex-shrink:0;margin-top:4px}
+.benefit-title{
+  font-family:var(--font-display);font-weight:600;
+  display:block;margin-bottom:2px;
+}
+.benefit-desc{color:var(--text-secondary);font-size:15px}
+
+/* ─── TESTIMONIAL ─── */
+.testimonial-card{
+  background:var(--bg-glass);
+  border:1px solid var(--border-subtle);
+  border-radius:var(--radius-lg);
+  padding:40px 36px;
+  max-width:620px;
+  margin:0 auto;
+  position:relative;
+}
+.testimonial-card .stars{
+  display:flex;gap:4px;margin-bottom:16px;
+}
+.testimonial-card blockquote{
+  font-size:clamp(16px,2.2vw,19px);
+  line-height:1.6;
+  margin-bottom:20px;
+  font-style:normal;
+}
+.testimonial-card blockquote em{
+  color:var(--accent-glow);font-style:normal;font-weight:600;
+}
+.testimonial-author{
+  display:flex;align-items:center;gap:12px;
+}
+.testimonial-avatar{
+  width:44px;height:44px;border-radius:50%;
+  background:linear-gradient(135deg,rgba(0,184,255,0.3),rgba(57,229,117,0.3));
+  display:flex;align-items:center;justify-content:center;
+  font-family:var(--font-display);font-weight:700;font-size:16px;
+  color:var(--text-primary);
+}
+.testimonial-name{
+  font-family:var(--font-display);font-weight:600;font-size:15px;
+}
+.testimonial-role{
+  font-size:13px;color:var(--text-muted);
+}
+.testimonial-quote-mark{
+  position:absolute;top:20px;right:28px;
+  color:rgba(0,184,255,0.08);
+  font-family:var(--font-display);font-size:120px;
+  line-height:1;pointer-events:none;
+  user-select:none;
+}
+
+/* ─── OBJECTION ─── */
+#objection{
+  background:linear-gradient(180deg,var(--bg-primary) 0%,rgba(0,184,255,0.03) 100%);
+}
+.objection-box{
+  background:var(--bg-glass);
+  border:1px solid rgba(57,229,117,0.15);
+  border-radius:var(--radius-lg);
+  padding:40px 36px;
+  text-align:center;
+  max-width:620px;margin:0 auto;
+}
+.objection-box .obj-head{
+  font-size:clamp(18px,2.5vw,24px);
+  font-family:var(--font-display);
+  font-weight:700;line-height:1.35;
+  margin-bottom:12px;
+}
+.objection-box .obj-body{
+  font-size:16px;color:var(--text-secondary);
+  line-height:1.6;max-width:480px;margin:0 auto;
+}
+
+/* ─── FAQ ─── */
+.faq-list{
+  max-width:620px;
+  display:flex;flex-direction:column;gap:0;
+}
+.faq-item{
+  border-bottom:1px solid var(--border-subtle);
+}
+.faq-item:first-child{border-top:1px solid var(--border-subtle)}
+.faq-q{
+  width:100%;
+  background:none;border:none;
+  color:var(--text-primary);
+  font-family:var(--font-display);font-size:16px;font-weight:600;
+  text-align:left;
+  padding:20px 40px 20px 0;
+  cursor:pointer;
+  position:relative;
+  line-height:1.4;
+}
+.faq-q::after{
+  content:'';
+  position:absolute;right:0;top:50%;
+  width:12px;height:12px;
+  border-right:2px solid var(--accent);
+  border-bottom:2px solid var(--accent);
+  transform:translateY(-70%) rotate(45deg);
+  transition:transform .25s;
+}
+.faq-item.open .faq-q::after{
+  transform:translateY(-30%) rotate(-135deg);
+}
+.faq-a{
+  max-height:0;overflow:hidden;
+  transition:max-height .3s ease,padding .3s ease;
+}
+.faq-item.open .faq-a{
+  max-height:200px;
+}
+.faq-a p{
+  font-size:15px;color:var(--text-secondary);
+  line-height:1.6;
+  padding:0 0 20px;
+}
+
+/* ─── FINAL CTA ─── */
+#final-cta{text-align:center}
+#final-cta .section-title{margin-bottom:12px}
+#final-cta .subhead{margin-bottom:32px}
+.final-cta-wrap{
+  position:relative;
+  padding:60px 36px;
+  border-radius:var(--radius-lg);
+  background:
+    radial-gradient(ellipse 70% 60% at 50% 50%,rgba(57,229,117,0.06) 0%,transparent 70%),
+    var(--bg-glass);
+  border:1px solid rgba(57,229,117,0.1);
+  text-align:center;
+}
+
+/* ─── FOOTER ─── */
+.footer{
+  text-align:center;padding:32px 24px;
+  border-top:1px solid var(--border-subtle);
+  font-size:12px;color:var(--text-muted);
+}
+
+/* ─── DIVIDER ─── */
+.section-divider{
+  height:1px;
+  background:linear-gradient(90deg,transparent,var(--border-subtle),transparent);
+  max-width:400px;margin:0 auto;
+}
+
+/* ─── FADE-UP REVEALS ─── */
+.reveal{opacity:1;transform:translateY(0)}
+.reveal.js-ready{
+  opacity:0;transform:translateY(24px);
+  transition:opacity .6s ease,transform .6s ease;
+}
+.reveal.js-ready.visible{opacity:1;transform:translateY(0)}
+
+/* staggered children */
+.stagger .reveal.js-ready:nth-child(2){transition-delay:.1s}
+.stagger .reveal.js-ready:nth-child(3){transition-delay:.2s}
+.stagger .reveal.js-ready:nth-child(4){transition-delay:.3s}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:600px){
+  .nav-links .hide-mobile{display:none}
+  section{padding:60px 20px}
+  .promise-grid{grid-template-columns:1fr}
+  .testimonial-card{padding:28px 20px}
+  .objection-box{padding:28px 20px}
+  .step-card{padding:24px 20px}
+  .final-cta-wrap{padding:40px 20px}
+  .btn-cta{font-size:15px;padding:14px 28px;width:100%;justify-content:center}
+  .hero-img{width:160px;opacity:0.1}
+  .hero-img-1{transform:rotate(-6deg) translateX(-20px)}
+  .hero-img-2{transform:rotate(6deg) translateX(20px)}
+  .hero-images{gap:10px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav">
+  <a href="#top" class="nav-logo">
+    <svg width="28" height="28" viewBox="0 0 28 28" fill="none"><rect width="28" height="28" rx="8" fill="#0090cc"/><path d="M8 20V8l6 6 6-6v12" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    Norn Creative
+  </a>
+  <ul class="nav-links">
+    <li class="hide-mobile"><a href="#how">How It Works</a></li>
+    <li class="hide-mobile"><a href="#benefits">Benefits</a></li>
+    <li class="hide-mobile"><a href="#faq">FAQ</a></li>
+    <li><a href="#final-cta" class="nav-cta">Get the Ebook — $29</a></li>
+  </ul>
+</nav>
+
+<!-- ═══════════════════ HERO ═══════════════════ -->
+<header class="hero" id="top">
+  <div class="hero-bg">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+  <div class="hero-images">
+    <img class="hero-img hero-img-1" src="portfolio-1.jpg" alt="" loading="eager">
+    <img class="hero-img hero-img-2" src="portfolio-2.jpg" alt="" loading="eager">
+  </div>
+  <div class="hero-content">
+
+    <div class="price-badge reveal">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none"><path d="M7 1l1.76 3.57L13 5.27l-3 2.92.71 4.13L7 10.27l-3.71 2.05L4 8.19 1 5.27l4.24-.7L7 1z" fill="#39E575"/></svg>
+      Instant Download — $29
+    </div>
+
+    <h1 class="reveal">
+      Run <span class="highlight">Real Ads<svg viewBox="0 0 200 12" fill="none" preserveAspectRatio="none"><path d="M2 9c30-7 60-5 96-6s70 2 100 4" stroke="#39E575" stroke-width="3" stroke-linecap="round" opacity=".7"/><path d="M5 7c35-5 65-4 90-3s65 3 98 2" stroke="#39E575" stroke-width="2" stroke-linecap="round" opacity=".4"/></svg></span> Made Entirely by&nbsp;AI — Even If You've Never Touched Either&nbsp;Tool
+    </h1>
+
+    <p class="subhead reveal">
+      Go from zero experience to publishing a scroll-stopping video ad in one sitting. No film crew. No design skills. No figuring it out alone.
+    </p>
+
+    <div class="reveal" style="margin-bottom:12px">
+      <a href="#final-cta" class="btn-cta">
+        Get the Ebook — $29
+        <svg class="sparkle" viewBox="0 0 18 18" fill="none"><path d="M9 0l1.8 6.2L17 9l-6.2 1.8L9 17l-1.8-6.2L1 9l6.2-1.8L9 0z" fill="#fff" opacity=".9"/></svg>
+      </a>
+      <span class="btn-sub">Instant PDF download. No subscription.</span>
+    </div>
+
+  </div>
+</header>
+
+<!-- TOOLS BAR -->
+<div class="tools-bar">
+  <svg width="28" height="28" viewBox="0 0 100 100" fill="#D4956A"><path d="m19.6 66.5 19.7-11 .3-1-.3-.5h-1l-3.3-.2-11.2-.3L14 53l-9.5-.5-2.4-.5L0 49l.2-1.5 2-1.3 2.9.2 6.3.5 9.5.6 6.9.4L38 49.1h1.6l.2-.7-.5-.4-.4-.4L29 41l-10.6-7-5.6-4.1-3-2-1.5-2-.6-4.2 2.7-3 3.7.3.9.2 3.7 2.9 8 6.1L37 36l1.5 1.2.6-.4.1-.3-.7-1.1L33 25l-6-10.4-2.7-4.3-.7-2.6c-.3-1-.4-2-.4-3l3-4.2L28 0l4.2.6L33.8 2l2.6 6 4.1 9.3L47 29.9l2 3.8 1 3.4.3 1h.7v-.5l.5-7.2 1-8.7 1-11.2.3-3.2 1.6-3.8 3-2L61 2.6l2 2.9-.3 1.8-1.1 7.7L59 27.1l-1.5 8.2h.9l1-1.1 4.1-5.4 6.9-8.6 3-3.5L77 13l2.3-1.8h4.3l3.1 4.7-1.4 4.9-4.4 5.6-3.7 4.7-5.3 7.1-3.2 5.7.3.4h.7l12-2.6 6.4-1.1 7.6-1.3 3.5 1.6.4 1.6-1.4 3.4-8.2 2-9.6 2-14.3 3.3-.2.1.2.3 6.4.6 2.8.2h6.8l12.6 1 3.3 2 1.9 2.7-.3 2-5.1 2.6-6.8-1.6-16-3.8-5.4-1.3h-.8v.4l4.6 4.5 8.3 7.5L89 80.1l.5 2.4-1.3 2-1.4-.2-9.2-7-3.6-3-8-6.8h-.5v.7l1.8 2.7 9.8 14.7.5 4.5-.7 1.4-2.6 1-2.7-.6-5.8-8-6-9-4.7-8.2-.5.4-2.9 30.2-1.3 1.5-3 1.2-2.5-2-1.4-3 1.4-6.2 1.6-8 1.3-6.4 1.2-7.9.7-2.6v-.2H49L43 72l-9 12.3-7.2 7.6-1.7.7-3-1.5.3-2.8L24 86l10-12.8 6-7.9 4-4.6-.1-.5h-.3L17.2 77.4l-4.7.6-2-2 .2-3 1-1 8-5.5Z"/></svg>
+  Claude Chat <span class="plus">+</span> Seedance 2.0
+  <svg width="28" height="28" viewBox="0 0 100 100" fill="none"><defs><linearGradient id="sg" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#6C5CE7"/><stop offset="100%" stop-color="#00B894"/></linearGradient></defs><rect width="100" height="100" rx="22" fill="url(#sg)"/><path d="M55 28c-8 0-14 3-18 9s-5 13-3 21c1 5 4 9 8 12s9 4 14 3c4-1 7-3 10-6l-6-7c-2 2-4 3-6 4-3 0-5-1-7-3s-4-5-4-9c-1-5 0-9 2-12s5-5 8-5c3 0 5 1 7 4l6-6c-3-3-7-5-11-5z" fill="#fff"/></svg>
+</div>
+
+<!-- ═══════════════════ PROMISE ═══════════════════ -->
+<section id="promise">
+  <div class="container">
+    <p class="section-label reveal">What you're getting</p>
+    <h2 class="section-title reveal">Everything you need to make your first AI&nbsp;ad.</h2>
+    <div class="promise-grid stagger">
+      <div class="promise-card reveal">
+        <div class="promise-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M3 10l5 5L17 5" stroke="#00b8ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <div>
+          <h3>Screenshot walkthroughs</h3>
+          <p>Every single step has a screenshot. No guessing, no "figure it out." Just follow along.</p>
+        </div>
+      </div>
+      <div class="promise-card reveal">
+        <div class="promise-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><rect x="2" y="3" width="16" height="14" rx="2" stroke="#00b8ff" stroke-width="1.8"/><path d="M2 8h16" stroke="#00b8ff" stroke-width="1.8"/><circle cx="5.5" cy="5.5" r="1" fill="#00b8ff"/></svg>
+        </div>
+        <div>
+          <h3>Copy-paste prompts</h3>
+          <p>The exact Claude Chat prompts that generate conversion-ready ad scripts. Tested and ready to use.</p>
+        </div>
+      </div>
+      <div class="promise-card reveal">
+        <div class="promise-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><polygon points="10,2 12.5,7.5 18,8 14,12 15,17.5 10,14.5 5,17.5 6,12 2,8 7.5,7.5" stroke="#00b8ff" stroke-width="1.8" fill="none"/></svg>
+        </div>
+        <div>
+          <h3>Seedance 2.0 settings</h3>
+          <p>Which styles, lengths, and options actually produce ads that look professional — not the defaults.</p>
+        </div>
+      </div>
+      <div class="promise-card reveal">
+        <div class="promise-icon">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 2v16M2 10h16" stroke="#00b8ff" stroke-width="1.8" stroke-linecap="round"/><path d="M4.5 4.5l11 11M15.5 4.5l-11 11" stroke="#00b8ff" stroke-width="1.2" stroke-linecap="round" opacity=".4"/></svg>
+        </div>
+        <div>
+          <h3>Start-to-publish workflow</h3>
+          <p>From blank page to a live ad on Meta or TikTok. One chapter at a time, nothing skipped.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════ HOW IT WORKS ═══════════════════ -->
+<section id="how">
+  <div class="container">
+    <p class="section-label reveal">How It Works</p>
+    <h2 class="section-title reveal">Three chapters. One finished ad.</h2>
+    <div class="steps stagger">
+      <div class="step-card reveal">
+        <div class="step-num">1</div>
+        <h3>Write the Script</h3>
+        <p>Paste your product link into Claude Chat. It writes a conversion-ready script in seconds — hook, body, and CTA included.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">2</div>
+        <h3>Generate the Video</h3>
+        <p>Drop that script into Seedance 2.0. Choose a style, hit generate, and watch AI produce a polished video ad.</p>
+      </div>
+      <div class="step-card reveal">
+        <div class="step-num">3</div>
+        <h3>Publish &amp; Run</h3>
+        <p>Export, upload to your ad platform, and launch. The whole thing takes one sitting — not one week.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════ BENEFITS ═══════════════════ -->
+<section id="benefits">
+  <div class="container">
+    <p class="section-label reveal">Why This Works</p>
+    <h2 class="section-title reveal">Stop overpaying. Start&nbsp;shipping.</h2>
+    <ul class="benefits-list">
+      <li class="reveal">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#39E575" stroke-width="1.5"/><path d="M7 12l4 4 6-7" stroke="#39E575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <span class="benefit-title">Your first ad is done before the end of Chapter 3.</span>
+          <span class="benefit-desc">Not a concept. Not a draft. A ready-to-run video ad you can upload to Meta or TikTok today.</span>
+        </div>
+      </li>
+      <li class="reveal">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#39E575" stroke-width="1.5"/><path d="M7 12l4 4 6-7" stroke="#39E575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <span class="benefit-title">Stop paying freelancers $500+ per ad.</span>
+          <span class="benefit-desc">AI builds them in minutes for the cost of the tools you're probably already paying for. The math isn't close.</span>
+        </div>
+      </li>
+      <li class="reveal">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" stroke="#39E575" stroke-width="1.5"/><path d="M7 12l4 4 6-7" stroke="#39E575" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        <div>
+          <span class="benefit-title">Ads that look like a production team made them.</span>
+          <span class="benefit-desc">No janky AI artifacts. No learning Premiere Pro. Just clean video ads you'd actually want to put spend behind.</span>
+        </div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════ TESTIMONIAL ═══════════════════ -->
+<section id="testimonial">
+  <div class="container">
+    <div class="testimonial-card reveal">
+      <span class="testimonial-quote-mark">&ldquo;</span>
+      <div class="stars">
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L9 11.8 4.8 14l.8-4.7L2.2 6l4.7-.7L9 1z" fill="#39E575"/></svg>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L9 11.8 4.8 14l.8-4.7L2.2 6l4.7-.7L9 1z" fill="#39E575"/></svg>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L9 11.8 4.8 14l.8-4.7L2.2 6l4.7-.7L9 1z" fill="#39E575"/></svg>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L9 11.8 4.8 14l.8-4.7L2.2 6l4.7-.7L9 1z" fill="#39E575"/></svg>
+        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 1l2.1 4.3 4.7.7-3.4 3.3.8 4.7L9 11.8 4.8 14l.8-4.7L2.2 6l4.7-.7L9 1z" fill="#39E575"/></svg>
+      </div>
+      <blockquote>
+        "I was paying a freelancer $400 per video and waiting two weeks for each one. Followed this ebook on a Saturday morning and <em>had three new ads ready by lunch</em>. The quality honestly shocked me."
+      </blockquote>
+      <div class="testimonial-author">
+        <div class="testimonial-avatar">JR</div>
+        <div>
+          <div class="testimonial-name">Jake R.</div>
+          <div class="testimonial-role">DTC Brand Owner</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════ OBJECTION KILLER ═══════════════════ -->
+<section id="objection">
+  <div class="container">
+    <div class="objection-box reveal">
+      <svg width="36" height="36" viewBox="0 0 36 36" fill="none" style="margin-bottom:16px"><circle cx="18" cy="18" r="16" stroke="#39E575" stroke-width="1.5"/><path d="M18 11v10" stroke="#39E575" stroke-width="2.5" stroke-linecap="round"/><circle cx="18" cy="26" r="1.5" fill="#39E575"/></svg>
+      <p class="obj-head">"But I'm not good at AI."</p>
+      <p class="obj-body">You don't need to be. Every step is a screenshot walkthrough you follow along with. If you can copy-paste a prompt and click a button, you can make these ads. That's the whole point.</p>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- ═══════════════════ FAQ ═══════════════════ -->
+<section id="faq">
+  <div class="container">
+    <p class="section-label reveal">FAQ</p>
+    <h2 class="section-title reveal">Common questions.</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Do I need a paid Claude or Seedance account?</button>
+        <div class="faq-a"><p>Claude Chat has a free tier that works for generating scripts. Seedance 2.0 is currently free to use. The ebook covers how to get set up on both — takes about two minutes.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">What format is the ebook?</button>
+        <div class="faq-a"><p>PDF. Instant download after purchase. Works on any device — phone, tablet, laptop. Every screenshot is high-res and readable.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Will these ads actually work on Meta and TikTok?</button>
+        <div class="faq-a"><p>The ebook shows you how to create video ads in formats that both platforms accept. You'll export at the right specs and upload directly. What you do with targeting and budget is up to you — this handles the creative.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">What if AI tools change after I buy?</button>
+        <div class="faq-a"><p>You get free updates. If Claude or Seedance ship major changes, the ebook gets updated and you get the new version at no extra cost.</p></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" onclick="this.parentElement.classList.toggle('open')">Is there a refund policy?</button>
+        <div class="faq-a"><p>If you follow the steps and don't have a finished video ad, email me and I'll refund you. No hoops.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════ FINAL CTA ═══════════════════ -->
+<section id="final-cta">
+  <div class="container">
+    <div class="final-cta-wrap reveal">
+      <p class="section-label">Ready?</p>
+      <h2 class="section-title" style="margin-bottom:12px">Make your first AI&nbsp;ad&nbsp;today.</h2>
+      <p class="subhead" style="max-width:500px">One ebook. One sitting. One finished ad you can actually run. For less than a single stock photo.</p>
+      <div>
+        <a href="#" class="btn-cta" id="buy-btn">
+          Get the Ebook — $29
+          <svg class="sparkle" viewBox="0 0 18 18" fill="none"><path d="M9 0l1.8 6.2L17 9l-6.2 1.8L9 17l-1.8-6.2L1 9l6.2-1.8L9 0z" fill="#fff" opacity=".9"/></svg>
+        </a>
+        <span class="btn-sub">Instant PDF download. No subscription. Free updates.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  &copy; 2025 Norn Creative. All rights reserved.
+</footer>
+
+<script>
+// Fade-up reveals
+document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('js-ready')});
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){e.target.classList.add('visible');io.unobserve(e.target)}
+    });
+  },{threshold:0.12,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal.js-ready').forEach(function(el){io.observe(el)});
+}else{
+  document.querySelectorAll('.reveal.js-ready').forEach(function(el){el.classList.add('visible')});
+}
+</script>
+</body>
+</html>
